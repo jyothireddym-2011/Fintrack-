@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Borrowers | FinTrack</title>
+<meta name="description" content="Add a borrower with Aadhaar, mobile, income, loan amount, agreement file and photo.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-protected>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="bar">
+  <a class="brand" href="dashboard.html" aria-label="FinTrack dashboard"><span class="logo" aria-hidden="true">F</span><span><b>FINTRACK</b><small>FINDING BORROWERS</small></span></a>
+  <nav aria-label="Main"><a href="dashboard.html">Dashboard</a><a href="borrower.html">Borrowers</a><a href="loan.html">Loans</a><a href="#" id="logout">Logout</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section>
+  <h2>Add borrower and loan</h2>
+  <form id="borrowerForm" novalidate>
+    <label>Borrower name*<input name="name" type="text" required autocomplete="off"></label>
+    <label>Email id*<input name="email" type="email" required autocomplete="off" placeholder="name@example.com"></label>
+    <label>Aadhaar number*<span class="pw"><input name="aadhaar" type="password" required autocomplete="off" inputmode="numeric" maxlength="12" placeholder="12 digits" data-digits><button type="button" class="eye" aria-label="Show Aadhaar number"></button></span></label>
+    <label>Mobile number*<input name="mobile" type="tel" required autocomplete="off" inputmode="numeric" maxlength="10" placeholder="10 digits" data-digits></label>
+    <div id="existing" class="existing" role="status" aria-live="polite" hidden></div>
+    <div class="row">
+      <label>Borrower status*<select name="status" required>
+        <option value="">Select status</option><option>Low class</option><option>Middle class</option><option>High class</option></select></label>
+      <label>Occupation*<select name="occupation" required>
+        <option value="">Select occupation</option>
+        <option value="employee">Employee</option><option value="self_employed">Self-employed</option><option value="worker">Worker</option>
+        <option value="student_working">Student (working)</option><option value="student">Student (not working)</option><option value="unemployed">Unemployed</option></select></label>
+    </div>
+    <div class="row">
+      <label>Age*<input name="age" type="number" required min="18" max="100" step="1" inputmode="numeric" placeholder="18 or above"></label>
+      <label>Monthly income (Rs.)*<input name="income" type="number" required min="0" step="0.01" inputmode="decimal"></label>
+    </div>
+    <label>Loan amount (Rs.)*<input name="amount" type="number" required min="1" step="0.01" inputmode="decimal"></label>
+    <label>Loan record password (8+ characters)*<span class="pw"><input name="password" type="password" required minlength="8" autocomplete="new-password"><button type="button" class="eye" aria-label="Show password"></button></span></label>
+    <label>Confirm password*<span class="pw"><input name="confirm" type="password" required minlength="8" autocomplete="new-password"><button type="button" class="eye" aria-label="Show password"></button></span></label>
+    <p class="note">You will need this password later to record payments or remove the loan.</p>
+    <label>Loan agreement file* (PDF, Word, text or image, max 1.5 MB)<input type="file" name="agreement" accept=".pdf,.doc,.docx,.txt,image/*"></label>
+    <div class="photo" data-field="photo">
+      <img id="photoPreview" alt="Borrower photo preview" width="72" height="72" hidden>
+      <label class="btn dk">Take photo<input type="file" id="photoCam" accept="image/*" capture="user" class="vh"></label>
+      <label class="btn">Choose image<input type="file" id="photoPick" accept="image/*" class="vh"></label>
+    </div>
+    <p class="note">Borrower image*: use the camera or pick a file.</p>
+    <p class="note" id="faceNote" role="status"></p>
+    <button class="btn dk" type="submit">Save borrower</button>
+    <div class="msg" role="status"></div>
+  </form>
+</section>
+
+<section>
+  <h2>Your borrowers</h2>
+  <div class="msg" id="listMsg" role="status"></div>
+  <div class="files" id="borrowerList"></div>
+  <p class="note" id="emptyNote" hidden>No borrowers yet. Fill in the form above to add the first one.</p>
+</section>
+</main>
+<footer><div class="bar"><small>&copy; FinTrack Finding Borrowers</small><nav aria-label="Footer"><a href="index.html">Home</a><a href="login.html">Login</a></nav></div></footer>
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/borrower.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard | FinTrack</title>
+<meta name="description" content="Your FinTrack dashboard: total, repaid and pending loans.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-protected>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="bar">
+  <a class="brand" href="dashboard.html" aria-label="FinTrack dashboard"><span class="logo" aria-hidden="true">F</span><span><b>FINTRACK</b><small>FINDING BORROWERS</small></span></a>
+  <nav aria-label="Main"><a href="dashboard.html">Dashboard</a><a href="borrower.html">Borrowers</a><a href="loan.html">Loans</a><a href="#" id="logout">Logout</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section>
+  <h2>Welcome, <span id="userName">...</span></h2>
+  <div class="cards">
+    <div class="card"><small>Total loans</small><b id="statApps">-</b></div>
+    <div class="card"><small>Fully repaid</small><b id="statApproved">-</b></div>
+    <div class="card"><small>Still pending</small><b id="statPending">-</b></div>
+  </div>
+  <p class="actions"><a class="btn dk" href="borrower.html">+ Add borrower</a> <a class="btn" href="loan.html">Record payment</a></p>
+
+  <h2>Your loans</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Reference</th><th>Loan</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody id="resultsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+    </table>
+  </div>
+  <div class="msg" role="status"></div>
+</section>
+</main>
+<footer><div class="bar"><small>&copy; FinTrack Finding Borrowers</small><nav aria-label="Footer"><a href="index.html">Home</a><a href="login.html">Login</a></nav></div></footer>
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

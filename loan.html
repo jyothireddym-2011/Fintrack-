@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loans | FinTrack</title>
+<meta name="description" content="Record a loan payment or remove a loan record.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-protected>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="bar">
+  <a class="brand" href="dashboard.html" aria-label="FinTrack dashboard"><span class="logo" aria-hidden="true">F</span><span><b>FINTRACK</b><small>FINDING BORROWERS</small></span></a>
+  <nav aria-label="Main"><a href="dashboard.html">Dashboard</a><a href="borrower.html">Borrowers</a><a href="loan.html">Loans</a><a href="#" id="logout">Logout</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section>
+  <h2>Record a payment</h2>
+  <form id="paymentForm" novalidate>
+    <label>Borrower name*<input name="name" type="text" required autocomplete="off"></label>
+    <label>Aadhaar number*<span class="pw"><input name="aadhaar" type="password" required autocomplete="off" inputmode="numeric" maxlength="12" placeholder="12 digits" data-digits><button type="button" class="eye" aria-label="Show Aadhaar number"></button></span></label>
+    <label>Mobile number*<input name="mobile" type="tel" required autocomplete="off" inputmode="numeric" maxlength="10" placeholder="10 digits" data-digits></label>
+    <label>Still owed (Rs.)<input name="loan" type="number" readonly placeholder="Shown when the borrower is confirmed"></label>
+    <label>Paying now (Rs.)*<input name="paid" type="number" required min="0" step="0.01" inputmode="decimal"></label>
+    <label>Due after this payment (Rs.)<input name="due" type="number" readonly placeholder="Still owed - paying now"></label>
+    <p class="note" id="dueNote"></p>
+    <label>Loan record password*<span class="pw"><input name="password" type="password" required minlength="8" autocomplete="current-password"><button type="button" class="eye" aria-label="Show password"></button></span></label>
+    <button class="btn dk" type="submit">Record payment</button>
+    <div class="msg" role="status"></div>
+  </form>
+</section>
+
+<section>
+  <h2>Remove a loan record</h2>
+  <form id="removeForm" novalidate>
+    <label>Borrower name*<input name="name" type="text" required autocomplete="off"></label>
+    <label>Aadhaar number*<span class="pw"><input name="aadhaar" type="password" required autocomplete="off" inputmode="numeric" maxlength="12" placeholder="12 digits" data-digits><button type="button" class="eye" aria-label="Show Aadhaar number"></button></span></label>
+    <label>Mobile number*<input name="mobile" type="tel" required autocomplete="off" inputmode="numeric" maxlength="10" placeholder="10 digits" data-digits></label>
+    <label>Loan record password*<span class="pw"><input name="password" type="password" required minlength="8" autocomplete="current-password"><button type="button" class="eye" aria-label="Show password"></button></span></label>
+    <button class="btn danger" type="submit">Remove record</button>
+    <div class="msg" role="status"></div>
+  </form>
+  <p class="note"><a href="borrower.html">Need to add a borrower first?</a></p>
+</section>
+</main>
+<footer><div class="bar"><small>&copy; FinTrack Finding Borrowers</small><nav aria-label="Footer"><a href="index.html">Home</a><a href="login.html">Login</a></nav></div></footer>
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/borrower.js"></script>
+</body>
+</html>

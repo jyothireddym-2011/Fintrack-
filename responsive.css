@@ -1,0 +1,17 @@
+/* responsive.css - load AFTER style.css */
+@media (max-width:900px){
+  main,.bar{padding-inline:16px}
+  .hero,.band{margin-inline:-16px;padding-inline:16px}
+}
+@media (max-width:640px){
+  .bar{justify-content:center;text-align:center}
+  nav{display:flex;flex-wrap:wrap;justify-content:center}
+  section{padding:28px 0}
+  .hero{padding-block:40px 48px}
+  .btn.ghost{margin:10px 0 0}
+  .actions .btn{flex:1 1 100%;text-align:center}
+  form{max-width:100%}
+  .files{grid-template-columns:1fr}
+  th,td{padding:8px 6px;font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

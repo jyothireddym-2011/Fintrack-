@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Login | FinTrack</title>
+<meta name="description" content="Log in or sign up to manage borrower lending records.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="bar">
+  <a class="brand" href="index.html" aria-label="FinTrack home"><span class="logo" aria-hidden="true">F</span><span><b>FINTRACK</b><small>FINDING BORROWERS</small></span></a>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="login.html#login">Login</a><a href="login.html#signup">Sign up</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="auth">
+  <span class="logo big" aria-hidden="true">F</span>
+  <h2>Welcome to FinTrack</h2>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" class="tab on" data-tab="login" aria-selected="true">Log in</button>
+    <button type="button" role="tab" class="tab" data-tab="signup" aria-selected="false">Sign up</button>
+  </div>
+
+  <div id="loginPanel">
+    <form id="loginForm" novalidate>
+      <label>Email address*<input name="email" type="email" required autocomplete="username"></label>
+      <label>Password*<span class="pw"><input name="password" type="password" required autocomplete="current-password"><button type="button" class="eye" aria-label="Show password"></button></span></label>
+      <button class="btn dk" type="submit">Log in</button>
+      <div class="msg" role="status"></div>
+    </form>
+  </div>
+
+  <div id="signupPanel" hidden>
+    <form id="signupForm" novalidate>
+      <div class="row"><label>First name*<input name="first" type="text" required autocomplete="given-name"></label><label>Last name*<input name="last" type="text" required autocomplete="family-name"></label></div>
+      <label>Email address*<input name="email" type="email" required autocomplete="email"></label>
+      <label>Phone number*<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Password (8+ characters)*<span class="pw"><input name="password" type="password" required minlength="8" autocomplete="new-password"><button type="button" class="eye" aria-label="Show password"></button></span></label>
+      <label>Confirm password*<span class="pw"><input name="confirm" type="password" required minlength="8" autocomplete="new-password"><button type="button" class="eye" aria-label="Show password"></button></span></label>
+      <button class="btn dk" type="submit">Create account</button>
+      <div class="msg" role="status"></div>
+    </form>
+  </div>
+</div>
+</main>
+<footer><div class="bar"><small>&copy; FinTrack Finding Borrowers</small><nav aria-label="Footer"><a href="index.html">Home</a><a href="login.html">Login</a></nav></div></footer>
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
