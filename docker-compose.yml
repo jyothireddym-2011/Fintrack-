@@ -1,0 +1,17 @@
+# docker compose up --build        -> http://localhost:4173
+# Put a TLS-terminating proxy (nginx, Caddy, a cloud load balancer) in front for real use, then TRUSTED_PROXIES=1.
+services:
+  fintrack:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-http://localhost:4173}
+        WITH_FACE: ${WITH_FACE:-0}
+    ports: ["4173:4173"]
+    env_file: [backend/.env]
+    environment:
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-0}
+    volumes: ["fintrack-data:/data"]
+    restart: unless-stopped
+volumes:
+  fintrack-data:

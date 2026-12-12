@@ -1,0 +1,24 @@
+# Fintrack - install everything needed to run the site AND the tests:   pip install -r requirements.txt
+# Exact versions so every machine builds the same thing.
+
+# ---- core (the site) ----
+Flask==3.1.3
+Werkzeug==3.1.9
+gunicorn==23.0.0; sys_platform != "win32"      # production server on Linux / macOS / Docker
+waitress==3.0.2; sys_platform == "win32"       # production server on Windows (python -m backend.serve)
+
+# ---- tests ----
+pytest==8.3.4
+pytest-cov==6.0.0
+coverage==7.6.10
+
+# ---- image tests (test_image.py). Skipped automatically if these are missing ----
+numpy>=1.26
+opencv-python-headless>=4.10
+
+# ---- ML training + training test (test_ml.py). Skipped automatically if these are missing ----
+scikit-learn>=1.4
+pandas>=2.0
+
+# ---- optional: real face matching (YuNet + FaceNet). Heavy; see backend/requirements-face.txt for the pinned set ----
+# pip install -r backend/requirements-face.txt

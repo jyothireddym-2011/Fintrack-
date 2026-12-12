@@ -1,0 +1,17 @@
+{
+  "name": "fintrack",
+  "private": true,
+  "scripts": {
+    "build": "node frontend/scripts/build.js",
+    "start": "npm run build && python -m backend.app",
+    "test:api": "python -m pytest",
+    "test:cov": "python -m pytest --cov=backend --cov-report=term-missing --cov-fail-under=80",
+    "start:prod": "npm run build && gunicorn -c gunicorn.conf.py backend.wsgi:app",
+    "test:unit": "node --test frontend/tests/validate.test.js",
+    "test:e2e": "playwright test",
+    "test": "npm run test:unit && npm run test:api && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}
