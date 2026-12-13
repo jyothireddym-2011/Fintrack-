@@ -1,0 +1,9 @@
+# Optional: face matching (YuNet + FaceNet). Without it the server runs and simply skips the face check.
+# facenet-pytorch 2.6.0 needs numpy<2, torch 2.2.x and Pillow 10.2.x, so these are pinned together.
+-r requirements.txt
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+Pillow==10.2.0
+torch==2.2.2
+torchvision==0.17.2
+facenet-pytorch==2.6.0
